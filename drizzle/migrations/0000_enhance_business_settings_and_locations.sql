@@ -1,0 +1,12 @@
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS business_email text, ADD COLUMN IF NOT EXISTS additional_phones text NOT NULL DEFAULT '', ADD COLUMN IF NOT EXISTS tax_registration_number text, ADD COLUMN IF NOT EXISTS currency text NOT NULL DEFAULT 'TZS', ADD COLUMN IF NOT EXISTS receipt_header text;
+ALTER TABLE public.products ADD COLUMN IF NOT EXISTS low_stock_threshold integer, ADD COLUMN IF NOT EXISTS out_of_stock_threshold integer, ADD COLUMN IF NOT EXISTS expiry_warning_days integer;
+CREATE TABLE public.business_locations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL DEFAULT auth.uid(), name text NOT NULL, address text NOT NULL DEFAULT '', phone text NOT NULL DEFAULT '', active boolean NOT NULL DEFAULT true, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.business_locations TO authenticated;
+GRANT ALL ON public.business_locations TO service_role;
+ALTER TABLE public.business_locations ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Owners read locations" ON public.business_locations FOR SELECT TO authenticated USING (user_id = (select auth.uid()));
+CREATE POLICY "Owners create locations" ON public.business_locations FOR INSERT TO authenticated WITH CHECK (user_id = (select auth.uid()));
+CREATE POLICY "Owners update locations" ON public.business_locations FOR UPDATE TO authenticated USING (user_id = (select auth.uid())) WITH CHECK (user_id = (select auth.uid()));
+CREATE POLICY "Owners delete locations" ON public.business_locations FOR DELETE TO authenticated USING (user_id = (select auth.uid()));
+CREATE INDEX business_locations_user_name_idx ON public.business_locations(user_id,name,id);
+CREATE TRIGGER business_locations_updated_at BEFORE UPDATE ON public.business_locations FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();

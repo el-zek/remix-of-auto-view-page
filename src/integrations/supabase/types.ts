@@ -94,6 +94,40 @@ export type Database = {
         }
         Relationships: []
       }
+      business_locations: {
+        Row: {
+          active: boolean
+          address: string
+          created_at: string
+          id: string
+          name: string
+          phone: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          address?: string
+          created_at?: string
+          id?: string
+          name: string
+          phone?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          active?: boolean
+          address?: string
+          created_at?: string
+          id?: string
+          name?: string
+          phone?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       business_settings: {
         Row: {
           created_at: string
@@ -1687,9 +1721,12 @@ export type Database = {
           cost_price: number
           created_at: string
           description: string | null
+          expiry_warning_days: number | null
           id: string
           image_path: string | null
+          low_stock_threshold: number | null
           name: string
+          out_of_stock_threshold: number | null
           reorder_level: number
           selling_price: number
           sku: string | null
@@ -1709,9 +1746,12 @@ export type Database = {
           cost_price?: number
           created_at?: string
           description?: string | null
+          expiry_warning_days?: number | null
           id?: string
           image_path?: string | null
+          low_stock_threshold?: number | null
           name: string
+          out_of_stock_threshold?: number | null
           reorder_level?: number
           selling_price?: number
           sku?: string | null
@@ -1730,9 +1770,12 @@ export type Database = {
           cost_price?: number
           created_at?: string
           description?: string | null
+          expiry_warning_days?: number | null
           id?: string
           image_path?: string | null
+          low_stock_threshold?: number | null
           name?: string
+          out_of_stock_threshold?: number | null
           reorder_level?: number
           selling_price?: number
           sku?: string | null
@@ -1770,11 +1813,14 @@ export type Database = {
       profiles: {
         Row: {
           activities: string[]
+          additional_phones: string
           annual_turnover: number | null
           business_address: string | null
+          business_email: string | null
           business_name: string | null
           business_type: string | null
           created_at: string
+          currency: string
           does_export: boolean
           does_import: boolean
           employee_count: number | null
@@ -1784,21 +1830,26 @@ export type Database = {
           legal_form: string | null
           logo_path: string | null
           phone: string | null
+          receipt_header: string | null
           region: string | null
           sector: string | null
           size_category: string | null
           status: string
+          tax_registration_number: string | null
           tax_registrations: string[]
           updated_at: string
         }
         ComputedFields: never
         Insert: {
           activities?: string[]
+          additional_phones?: string
           annual_turnover?: number | null
           business_address?: string | null
+          business_email?: string | null
           business_name?: string | null
           business_type?: string | null
           created_at?: string
+          currency?: string
           does_export?: boolean
           does_import?: boolean
           employee_count?: number | null
@@ -1808,20 +1859,25 @@ export type Database = {
           legal_form?: string | null
           logo_path?: string | null
           phone?: string | null
+          receipt_header?: string | null
           region?: string | null
           sector?: string | null
           size_category?: string | null
           status?: string
+          tax_registration_number?: string | null
           tax_registrations?: string[]
           updated_at?: string
         }
         Update: {
           activities?: string[]
+          additional_phones?: string
           annual_turnover?: number | null
           business_address?: string | null
+          business_email?: string | null
           business_name?: string | null
           business_type?: string | null
           created_at?: string
+          currency?: string
           does_export?: boolean
           does_import?: boolean
           employee_count?: number | null
@@ -1831,10 +1887,12 @@ export type Database = {
           legal_form?: string | null
           logo_path?: string | null
           phone?: string | null
+          receipt_header?: string | null
           region?: string | null
           sector?: string | null
           size_category?: string | null
           status?: string
+          tax_registration_number?: string | null
           tax_registrations?: string[]
           updated_at?: string
         }
@@ -3106,6 +3164,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      owner_alert_metrics: {
+        Args: { _day: string; _low: number; _out: number }
+        Returns: Json
       }
     }
     Enums: {
